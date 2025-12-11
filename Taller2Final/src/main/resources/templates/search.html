@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>TMDb Movie Search</title>
+    <link rel="stylesheet" th:href="@{/css/buscar.css}">
+</head>
+<body>
+    <div class="search-box">
+        <h2>Buscar Películas en TMDb</h2>
+        <form action="/search" method="get">
+            <input type="text" name="query" placeholder="Ej: Avengers" 
+                   th:value="${query}" required>
+            <button type="submit">Buscar</button>
+        </form>
+    </div>
+    
+    <div class="results-grid" th:if="${movies != null && !movies.isEmpty()}">
+        <a th:each="movie : ${movies}" 
+           th:href="@{/movie(id=${movie.id})}" 
+           style="text-decoration: none;">
+            <div class="movie-card">
+                <img th:if="${movie.posterPath != null}" 
+                     th:src="'https://image.tmdb.org/t/p/w500' + ${movie.posterPath}" 
+                     alt="Poster">
+                <div class="no-poster" th:if="${movie.posterPath == null}">
+                    Sin Imagen
+                </div>
+                <div class="movie-info">
+                    <div class="movie-title" th:text="${movie.title}"></div>
+                    <div class="movie-year" th:text="${movie.releaseDate}"></div>
+                    <div class="movie-rating" th:if="${movie.voteAverage != null}">
+                        ⭐ <span th:text="${movie.voteAverage}"></span>/10
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    
+    <div class="no-results" th:if="${query != null && (movies == null || movies.isEmpty())}">
+        No se encontraron resultados para "<span th:text="${query}"></span>"
+    </div>
+</body>
+</html>

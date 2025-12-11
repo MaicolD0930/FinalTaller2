@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Película</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" th:href="@{/css/agregarPeli.css}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/home">
+                <i class="bi bi-film"></i> El Rincón del Spoiler
+            </a>
+            <div class="navbar-user">
+                <a href="/home" style="color: white; text-decoration: none; margin-right: 20px;">Inicio</a>
+                <form th:action="@{/logout}" method="post" style="margin: 0;">
+                    <button type="submit" class="logout-btn">Cerrar Sesión</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <div class="form-container">
+        <a href="/home" class="btn-back">Volver</a>
+        
+        <h2>Agregar Nueva Película</h2>
+        
+        <div class="error-message" th:if="${error}">
+            <span th:text="${error}"></span>
+        </div>
+        
+        <form th:action="@{/agregar-pelicula}" method="post" th:object="${pelicula}">
+            <div class="form-group">
+                <label>Título: *</label>
+                <input type="text" th:field="*{titulo}" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Director:</label>
+                <input type="text" th:field="*{director}" placeholder="Ej: Steven Spielberg">
+            </div>
+            
+            <div class="form-group">
+                <label>Género:</label>
+                <input type="text" th:field="*{genero}" placeholder="Ej: Acción, Drama">
+            </div>
+            
+            <div class="form-group">
+                <label>Año:</label>
+                <input type="number" th:field="*{anio}" placeholder="2024">
+            </div>
+            
+            <div class="form-group">
+                <label>Sinopsis:</label>
+                <textarea th:field="*{sinopsis}" placeholder="Describe brevemente la película..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>URL del Póster:</label>
+                <input type="url" th:field="*{posterUrl}" placeholder="https://...">
+            </div>
+            
+            <button type="submit" class="btn-submit">Agregar Película</button>
+        </form>
+    </div>
+</body>
+</html>

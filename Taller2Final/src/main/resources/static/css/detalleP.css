@@ -1,0 +1,71 @@
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+        }
+        .movie-detail-container {
+            background-color: #161b22;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        .poster-img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+        .movie-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #58a6ff;
+            margin-bottom: 20px;
+        }
+        .badge {
+            font-size: 0.9rem;
+            padding: 8px 12px;
+            margin-right: 8px;
+        }
+        .section-title {
+            color: #58a6ff;
+            border-bottom: 2px solid #21262d;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+        .btn-action {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .alert-info {
+            background-color: #21262d;
+            border-color: #30363d;
+            color: #8b949e;
+        }
+        .review-card {
+            background-color: #21262d;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #58a6ff;
+        }
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .review-author {
+            font-weight: bold;
+            color: #58a6ff;
+        }
+        .review-rating {
+            color: #ffc107;
+        }
+        .review-date {
+            font-size: 0.85rem;
+            color: #8b949e;
+        }
+        .review-comment {
+            line-height: 1.6;
+            color: #c9d1d9;
+        }
